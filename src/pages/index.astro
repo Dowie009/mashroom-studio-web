@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import '../styles/studio-v2.css';
 import { execSync } from 'child_process';
 let gitHash = 'dev';
 try {
@@ -14,38 +15,24 @@ try {
     <!-- [0] ページ全体スクロール進捗バー（右端固定） -->
     <div id="scroll-progress-rail" aria-hidden="true"><div id="scroll-progress-fill"></div></div>
 
-    <!-- ============================== [1] ファーストビュー / HERO ============================== -->
-    <header class="new-hero">
-        <!-- [1-A] 背景画像 -->
-        <span class="dev-label" style="position:fixed;top:auto;bottom:56px;left:8px;z-index:9999;font-size:10px;background:#b9ff66;color:#000;padding:2px 7px;border-radius:3px;font-family:monospace;letter-spacing:0.05em;pointer-events:none;">v {gitHash}</span>
-        <div class="new-hero-bg">
-            <span class="dev-label">1-A</span>
-            <img src="/img/hero-v2.jpg" alt="Background" fetchpriority="high">
-        </div>
-        <div class="particles-container" id="particles"></div>
-        <div class="new-hero-content">
-            <!-- [1-B] MASHROOMロゴ -->
-            <div class="new-hero-logo-container">
-                <span class="dev-label">1-B</span>
-                <div class="new-hero-logo-wrapper">
-                    <!-- 背景グロー -->
-                    <div class="logo-glow"></div>
-                    
-                    <!-- ロゴ画像 -->
-                    <img src="/img/MASHROOM_Logo.png" alt="MASHROOM STUDIOS">
-                    
-                    <!-- 光沢エフェクト -->
-                    <div class="logo-shine"></div>
-                </div>
+    <header class="new-hero studio-hero-v2" aria-labelledby="studio-hero-title">
+        <div class="new-hero-bg"><img src="/img/hero-v2.jpg" alt="" fetchpriority="high"></div>
+        <div class="particles-container" id="particles" aria-hidden="true"></div>
+        <div class="studio-hero-v2-inner">
+            <div class="studio-v2-mast"><span class="studio-v2-dot" aria-hidden="true"></span> MASHROOM STUDIO <span class="studio-v2-mast-divider" aria-hidden="true">/</span> SAPPORO</div>
+            <h1 id="studio-hero-title">札幌で録る。<br>その先の、一曲まで。</h1>
+            <p class="studio-v2-intro">真柴道ゐが、録音から編曲・ミックスまで伴走する音楽制作スタジオ。<br class="studio-v2-wide">初めての録音も、映像や舞台に音楽をつける仕事も。</p>
+            <div class="studio-v2-rate">
+                <a href="/price/">エンジニア付き録音 <strong>5,000円</strong>／1時間</a>
+                <span>学生 3,000円／1時間</span>
             </div>
-            <!-- [1-C] 斜めスクロール帯 -->
-            <div class="diagonal-bar">
-                <span class="dev-label">1-C</span>
-                <div class="diagonal-content">
-                    /// RECORDING STUDIO /// SAPPORO /// CREATIVE BASE /// MUSIC PRODUCTION /// VIDEO SHOOTING /// DTM LESSON /// RECORDING STUDIO /// SAPPORO /// CREATIVE BASE ///
-                </div>
-            </div>
+            <nav class="studio-v2-paths" aria-label="目的から探す">
+                <a href="#recording"><span class="studio-v2-number" aria-hidden="true">01</span><span><strong>録音したい</strong><small>歌・弾き語り・ナレーション</small></span><span class="studio-v2-arrow" aria-hidden="true">↗</span></a>
+                <a href="#artist-production"><span class="studio-v2-number" aria-hidden="true">02</span><span><strong>曲を一緒に作りたい</strong><small>デモから、編曲・音作りへ</small></span><span class="studio-v2-arrow" aria-hidden="true">↗</span></a>
+                <a href="#business-production"><span class="studio-v2-number" aria-hidden="true">03</span><span><strong>映像・舞台に音楽を</strong><small>企業・地域・舞台のご相談</small></span><span class="studio-v2-arrow" aria-hidden="true">↗</span></a>
+            </nav>
         </div>
+        <div class="studio-v2-status" aria-hidden="true"><span>REC · MIX · PRODUCE</span><span>HOKKAIDO, JAPAN　—　v {gitHash}</span></div>
     </header>
 
     <!-- ============================== [2] ABOUT / スタジオ紹介＋ナビ ============================== -->
@@ -93,9 +80,9 @@ try {
                     <div class="fv-cine-line1 anim anim-copy d-line1">その曲を、<br>もう一段輝かせる。</div>
                     <div class="fv-cine-line2 anim anim-copy d-line2">録音、編集、ミックス、プロデュースまで。</div>
                     <div class="fv-cine-accent"></div>
-                    <h1 class="fv-cine-sub anim d-sub">MashRoom Studioは、楽曲の魅力を一緒に見つけ、<br>作品として届く形に整えるプライベートスタジオです。</h1>
+                    <p class="fv-cine-sub anim d-sub">MashRoom Studioは、楽曲の魅力を一緒に見つけ、<br>作品として届く形に整えるプライベートスタジオです。</p>
                     <div class="fv-cine-chips anim d-chips">
-                        <span class="fv-cine-chip-main">エンジニア付き録音 ¥4,500/h</span>
+                        <span class="fv-cine-chip-main">エンジニア付き録音 ¥5,000/h</span>
                         <span class="fv-cine-chip-main">学生 ¥3,000/h</span>
                         <span class="fv-cine-chip-sub">1曲2〜3時間目安</span>
                         <span class="fv-cine-chip-sub">駐車場あり</span>
@@ -134,7 +121,7 @@ try {
         <!-- [3-B] 3つのサービスカード -->
         <div class="card-grid">
             <!-- [3-B①] ソロ・弾き語り・歌ってみた（全面リニューアル） -->
-            <div class="card card-1 stagger-card magnet" data-card-id="card-1" data-price="¥5,000〜">
+            <div id="recording" class="card card-1 stagger-card magnet" data-card-id="card-1" data-price="¥5,000">
                 <span class="dev-label">3-B-1</span>
                 <div class="card-img"><img src="/img/missions/real-rec.jpg" alt="マイクの前で歌うレコーディング風景" loading="lazy"></div>
                 <div class="sr-num">01</div>
@@ -157,11 +144,11 @@ try {
                     <p class="sr-line">投稿したいけど、音がちょっと物足りない。</p>
                     <p class="sr-line">録音やミックスで困っている。</p>
                 </div>
-                <div class="sr-price">¥5,000〜 <span>/ 1h</span></div>
+                <div class="sr-price">¥5,000 <span>/ 1h・エンジニア付き</span></div>
                 <a href="#contact" class="card-cta magnet" onclick="event.stopPropagation()">メールで相談する →</a>
             </div>
             <!-- [3-B②] バンド・ユニット制作（card-1と同構成） -->
-            <div class="card card-2 stagger-card magnet" data-card-id="card-2" data-price="¥35,000〜">
+            <div id="artist-production" class="card card-2 stagger-card magnet" data-card-id="card-2" data-price="¥35,000〜">
                 <span class="dev-label">3-B-2</span>
                 <div class="card-img"><img src="/img/missions/real-shoot.jpg" alt="バンド・ユニットのレコーディング風景" loading="lazy"></div>
                 <div class="sr-num">02</div>
@@ -247,20 +234,25 @@ try {
         </div>
 
         <!-- [3-C] FOR BUSINESS（企業・法人向けワンストップ） -->
-        <div class="pro-block">
+        <div class="pro-block" id="business-production">
             <span class="dev-label">3-C</span>
             <span class="section-bg-num" aria-hidden="true">03</span>
             <p class="pro-label">FOR BUSINESS</p>
-            <h3 class="pro-title section-wipe-heading">映像も、音楽も、ブランディングも。<br>企業案件ワンストップ。</h3>
+            <h3 class="pro-title section-wipe-heading">映像や舞台に、<br>その企画だけの音を。</h3>
             <ul class="pro-services">
                 <li>MV制作</li>
                 <li>プロモーション映像</li>
                 <li>CM音楽・ナレーション</li>
                 <li>ブランドミュージック</li>
+                <li>舞台・地域プロジェクトの音楽</li>
                 <li>ロゴ・キャッチコピーまで相談可</li>
             </ul>
             <p class="pro-clients"><span class="pro-clients-label">納品実績</span>北海道コンサドーレ札幌／雪印メグミルク／札幌PARCO／LeTAO／TBS　など</p>
-            <a href="#contact" class="pro-cta magnet">法人・企業案件を相談する</a>
+            <div class="studio-v2-cases" aria-label="北海道での制作実績">
+                <a href="/works/#case-letao"><strong>LeTAO</strong><span>WebCMの作曲・ナレーション収録・ミックス</span></a>
+                <a href="/works/#case-consadole"><strong>北海道コンサドーレ札幌</strong><span>選手紹介と会場映像のBGM</span></a>
+            </div>
+            <a href="#contact" class="pro-cta magnet">映像・舞台の音楽を相談する</a>
         </div>
     </section>
 
@@ -398,7 +390,7 @@ try {
                         <label class="form-label">PLAN ─ やりたいこと</label>
                         <div class="select-wrapper">
                             <select id="est-plan" class="form-select">
-                                <option value="rec">レコーディング（歌ってみた・弾き語り等）¥4,500/h</option>
+                                <option value="rec">エンジニア付き録音（歌ってみた・弾き語り等）¥5,000/h</option>
                                 <option value="student">学生レコーディング（学生証提示）¥3,000/h</option>
                                 <option value="lesson">DTMレッスン ¥3,500/h</option>
                                 <option value="lesson-student">DTMレッスン［学生］¥2,500/h</option>
@@ -438,7 +430,7 @@ try {
                             </select>
                         </div>
                     </div>
-                    <div class="total-price-box">TOTAL: ¥<span id="est-total">13,500</span><span id="est-tilde"></span></div>
+                    <div class="total-price-box">TOTAL: ¥<span id="est-total">15,000</span><span id="est-tilde"></span></div>
                     <p class="estimate-breakdown" id="est-breakdown"></p>
                     <p class="estimate-note">※税込・概算です。深夜（24時以降）は+20%、特急は+30%。正式なお見積もりは無料です。</p>
                     <button id="copy-line-btn" class="line-copy-btn">この内容でメール相談する 📩</button>
@@ -455,9 +447,11 @@ try {
         <span class="section-bg-num" aria-hidden="true">08</span>
         <p class="footer-eyebrow">07 — CONTACT</p>
         <p class="footer-headline">予算も機材も、<br>まず聞いてください。</p>
-        <p class="footer-subcopy">スタジオ初めてでも、デモ段階でも問題ありません。<br>録りたい気持ちがあれば、それで全部です。</p>
-        <div class="footer-btn-container">
-            <a id="mail-trigger" class="btn-pop magnet">空き日を確認する →</a>
+        <p class="footer-subcopy">初めてなら、録りたい曲や希望日が分かる範囲で。<br>曲づくり・映像・舞台は、企画や仕上げたいイメージから聞かせてください。</p>
+        <div class="footer-btn-container studio-v2-contact">
+            <a href="mailto:mashibamashiba@gmail.com?subject=%E9%8C%B2%E9%9F%B3%E3%81%AE%E7%9B%B8%E8%AB%87" id="mail-trigger" class="btn-pop magnet" data-v2-contact="録音・空き日">録音・空き日を相談する →</a>
+            <a href="mailto:mashibamashiba@gmail.com?subject=%E6%A5%BD%E6%9B%B2%E5%88%B6%E4%BD%9C%E3%81%AE%E7%9B%B8%E8%AB%87" class="btn-pop magnet" data-v2-contact="楽曲制作">楽曲制作を相談する →</a>
+            <a href="mailto:mashibamashiba@gmail.com?subject=%E6%98%A0%E5%83%8F%E3%83%BB%E8%88%9E%E5%8F%B0%E3%81%AE%E9%9F%B3%E6%A5%BD%E7%9B%B8%E8%AB%87" class="btn-pop magnet" data-v2-contact="映像・舞台の音楽">映像・舞台の音楽を相談する →</a>
         </div>
 
         <!-- [7-B] フッター埋め込み版・質問ボックス（浮遊ボタンがここに合流する） -->
@@ -478,18 +472,20 @@ try {
             <span class="dev-label">7-C</span>
             <div class="footer-blog-head">
                 <p class="footer-blog-heading">MASH ROOM / BLOG</p>
-                <p class="footer-blog-headsub">スタジオの裏側、機材レビュー、レコーディング Tips。<br>使える情報だけ書いています。</p>
+                <p class="footer-blog-headsub">道ゐちゃんの自伝と、制作・機材・作業環境の実験ノート。</p>
             </div>
-            <a href="https://blog.xn--3-sj5c.jp/" target="_blank" class="footer-blog-card magnet" aria-label="ブログを見る">
+            <a href="https://blog.xn--3-sj5c.jp/story" target="_blank" rel="noopener noreferrer" class="footer-blog-card magnet" aria-label="自伝マンガ「ノケ物語」を読む">
                 <img src="/img/blog-classroom.png" alt="自伝マンガ「ノケ物語」" class="footer-blog-bg" loading="lazy">
                 <div class="footer-blog-overlay">
                     <p class="footer-blog-label">BLOG</p>
                     <p class="footer-blog-copy">自伝マンガ「ノケ物語」、連載中。</p>
-                    <p class="footer-blog-sub">このスタジオができるまでの実話。AI活用やDTMの話も書いてます。</p>
-                    <span class="footer-blog-cta">VIEW BLOG →</span>
+                    <p class="footer-blog-sub">このスタジオができるまでの実話。</p>
+                    <span class="footer-blog-cta">自伝を読む →</span>
                 </div>
             </a>
         </div>
+
+        <p class="studio-v2-journal"><a href="https://blog.xn--3-sj5c.jp/" target="_blank" rel="noopener noreferrer">機材や制作の実験ノートを読む →</a></p>
 
         <!-- [7-D] コピーライト -->
         <div class="dev-copyright-host" style="margin-top: 60px; font-size: 0.75rem; letter-spacing: 0.15em; opacity: 0.6;"><span class="dev-label">7-D</span>MASHROOM STUDIO — RECORDING & CREATIVE BASE — HOKKAIDO, SAPPORO</div>
@@ -507,6 +503,7 @@ try {
     <!-- ============================== DEV: セクション記号ラベル（一時的・確認後にこのstyleと .dev-label / .dev-copyright-host を丸ごと削除） ============================== -->
     <style is:global>
         .dev-label {
+            display: none;
             position: absolute; top: 4px; left: 4px; z-index: 99990;
             background: #fff; color: #000;
             font-family: 'Share Tech Mono', monospace; font-weight: 900;
@@ -1027,9 +1024,9 @@ try {
 
     <!-- MAIL MODAL -->
     <div class="mail-modal-overlay" id="mail-modal-overlay">
-        <div class="mail-modal" id="mail-modal">
-            <div class="modal-close-btn" id="mail-close">×</div>
-            <h2>MAIL FORM</h2>
+        <div class="mail-modal" id="mail-modal" role="dialog" aria-modal="true" aria-labelledby="studio-mail-title">
+            <button type="button" class="modal-close-btn studio-v2-mail-close" id="mail-close" aria-label="閉じる">×</button>
+            <h2 id="studio-mail-title">MAIL FORM</h2>
             <p style="margin-bottom: 20px;">※ 営業メールなどは一切いたしません。安心してお問い合わせください。</p>
             <input type="text" id="mail-name" class="mail-input" placeholder="お名前 (例: 山田 太郎)">
             <input type="text" id="mail-contact" class="mail-input" placeholder="連絡先 (メールアドレス or 電話番号)">
@@ -1039,7 +1036,119 @@ try {
         </div>
     </div>
 
+    <!-- Studio pricing/contact remain functional without the external animation script. -->
+    <script is:inline>
+      (() => {
+        const canAnimate = Boolean(window.gsap) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let backTo = null;
+        // --- 簡易見積もり（正式料金表 price.astro / STUDIO.md と同じ数字） ---
+        const EST_PLANS = {
+            'rec': { label: 'エンジニア付き録音', hourly: 5000, pack6: 24000 },
+            'student': { label: '学生レコーディング', hourly: 3000, pack6: 15000 },
+            'lesson': { label: 'DTMレッスン', hourly: 3500, pack6: 18000 },
+            'lesson-student': { label: 'DTMレッスン（学生）', hourly: 2500, pack6: null },
+            'vocaledit': { label: 'ボーカル修正（立ち会い）', hourly: 4500, pack6: null },
+            'stream': { label: 'ライブ配信サポート', hourly: 5000, pack6: 25000 },
+        };
+        const estPlan = document.getElementById('est-plan');
+        const estHours = document.getElementById('est-hours');
+        const estOpt = document.getElementById('est-opt');
+        const estVideo = document.getElementById('est-video');
+        const estTotal = document.getElementById('est-total');
+        const estTilde = document.getElementById('est-tilde');
+        const estBreakdown = document.getElementById('est-breakdown');
+        const copyBtn = document.getElementById('copy-line-btn');
+
+        function calculateTotal() {
+            const plan = EST_PLANS[estPlan.value];
+            const hours = parseInt(estHours.value);
+            const usePack = hours === 6 && plan.pack6;
+            const base = usePack ? plan.pack6 : plan.hourly * hours;
+            const finish = parseInt(estOpt.value);
+            const video = parseInt(estVideo.value);
+            const total = base + finish + video;
+            const isApprox = estVideo.selectedOptions[0].dataset.from === '1';
+
+            estTotal.innerText = total.toLocaleString();
+            estTilde.innerText = isApprox ? '〜' : '';
+
+            const parts = [`${plan.label} ${hours}時間 ¥${base.toLocaleString()}`];
+            if (finish > 0) parts.push(estOpt.selectedOptions[0].text);
+            if (video > 0) parts.push(estVideo.selectedOptions[0].text.replace('+', ''));
+            let text = parts.join('  ＋  ');
+            if (usePack) {
+                const saving = plan.hourly * 6 - plan.pack6;
+                text += `　🉐 6時間パック適用で ¥${saving.toLocaleString()} おトクになっています`;
+            }
+            estBreakdown.textContent = text;
+        }
+        [estPlan, estHours, estOpt, estVideo].forEach(el => el.addEventListener('change', calculateTotal));
+
+        copyBtn.addEventListener('click', () => {
+            backTo = copyBtn;
+            const estimateText = `【見積もり相談】\nプラン: ${estPlan.selectedOptions[0].text}\n時間: ${estHours.selectedOptions[0].text}\n仕上げ: ${estOpt.selectedOptions[0].text}\n映像: ${estVideo.selectedOptions[0].text}\n概算合計: ¥${estTotal.innerText}${estTilde.innerText}\n\nこの内容で予約・相談したいです。`;
+            const mailBodyInput = document.getElementById('mail-body');
+            if (mailBodyInput) mailBodyInput.value = estimateText;
+            openMailModal();
+        });
+
+        // ページロード時に合計を計算
+        calculateTotal();
+
+        const mailOverlay = document.getElementById('mail-modal-overlay');
+        const mailModal = document.getElementById('mail-modal');
+        const mailClose = document.getElementById('mail-close');
+        const mailSend = document.getElementById('mail-send');
+
+        function openMailModal() {
+            mailOverlay.style.display = 'flex';
+            if (canAnimate) window.gsap.to(mailModal, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.7)' });
+            else Object.assign(mailModal.style, { transform: 'none', opacity: '1' });
+            document.getElementById('mail-name')?.focus();
+        }
+
+        document.querySelectorAll('[data-v2-contact]').forEach((button) => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                backTo = button;
+                const body = document.getElementById('mail-body');
+                if (body && !body.value.trim()) {
+                    body.value = '相談したいこと：' + button.dataset.v2Contact + '\n\n';
+                }
+                openMailModal();
+            });
+        });
+
+        function closeMailModal() {
+            const hide = () => {
+                mailOverlay.style.display = 'none';
+                backTo?.focus();
+            };
+            if (canAnimate) window.gsap.to(mailModal, { scale: 0.9, opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: hide });
+            else hide();
+        }
+        mailClose.addEventListener('click', closeMailModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mailOverlay.style.display === 'flex') closeMailModal();
+        });
+        mailOverlay.addEventListener('click', (e) => { if (e.target === mailOverlay) closeMailModal(); });
+
+        mailSend.addEventListener('click', () => {
+            const name = document.getElementById('mail-name').value;
+            const contact = document.getElementById('mail-contact').value;
+            const body = document.getElementById('mail-body').value;
+            if(!name || !contact || !body) { console.error('すべての項目を入力してください'); return; }
+
+            const subject = encodeURIComponent("【MASHROOM STUDIO】相談・問い合わせ");
+            const mailBody = encodeURIComponent(`お名前: ${name}\n連絡先: ${contact}\n\n相談内容:\n${body}\n\n----------------\n※このメールはWebサイトから送信されました。`);
+            window.location.href = `mailto:mashibamashiba@gmail.com?subject=${subject}&body=${mailBody}`;
+        });
+
+      })();
+    </script>
+
     <script>
+        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
         // パーティクル生成
         const particlesContainer = document.getElementById('particles');
@@ -1172,59 +1281,6 @@ try {
             });
         });
 
-        // --- 簡易見積もり（正式料金表 price.astro / STUDIO.md と同じ数字） ---
-        const EST_PLANS = {
-            'rec': { label: 'レコーディング', hourly: 4500, pack6: 24000 },
-            'student': { label: '学生レコーディング', hourly: 3000, pack6: 15000 },
-            'lesson': { label: 'DTMレッスン', hourly: 3500, pack6: 18000 },
-            'lesson-student': { label: 'DTMレッスン（学生）', hourly: 2500, pack6: null },
-            'vocaledit': { label: 'ボーカル修正（立ち会い）', hourly: 4500, pack6: null },
-            'stream': { label: 'ライブ配信サポート', hourly: 5000, pack6: 25000 },
-        };
-        const estPlan = document.getElementById('est-plan');
-        const estHours = document.getElementById('est-hours');
-        const estOpt = document.getElementById('est-opt');
-        const estVideo = document.getElementById('est-video');
-        const estTotal = document.getElementById('est-total');
-        const estTilde = document.getElementById('est-tilde');
-        const estBreakdown = document.getElementById('est-breakdown');
-        const copyBtn = document.getElementById('copy-line-btn');
-
-        function calculateTotal() {
-            const plan = EST_PLANS[estPlan.value];
-            const hours = parseInt(estHours.value);
-            const usePack = hours === 6 && plan.pack6;
-            const base = usePack ? plan.pack6 : plan.hourly * hours;
-            const finish = parseInt(estOpt.value);
-            const video = parseInt(estVideo.value);
-            const total = base + finish + video;
-            const isApprox = estVideo.selectedOptions[0].dataset.from === '1';
-
-            estTotal.innerText = total.toLocaleString();
-            estTilde.innerText = isApprox ? '〜' : '';
-
-            const parts = [`${plan.label} ${hours}時間 ¥${base.toLocaleString()}`];
-            if (finish > 0) parts.push(estOpt.selectedOptions[0].text);
-            if (video > 0) parts.push(estVideo.selectedOptions[0].text.replace('+', ''));
-            let text = parts.join('  ＋  ');
-            if (usePack) {
-                const saving = plan.hourly * 6 - plan.pack6;
-                text += `　🉐 6時間パック適用で ¥${saving.toLocaleString()} おトクになっています`;
-            }
-            estBreakdown.textContent = text;
-        }
-        [estPlan, estHours, estOpt, estVideo].forEach(el => el.addEventListener('change', calculateTotal));
-
-        copyBtn.addEventListener('click', () => {
-            const estimateText = `【見積もり相談】\nプラン: ${estPlan.selectedOptions[0].text}\n時間: ${estHours.selectedOptions[0].text}\n仕上げ: ${estOpt.selectedOptions[0].text}\n映像: ${estVideo.selectedOptions[0].text}\n概算合計: ¥${estTotal.innerText}${estTilde.innerText}\n\nこの内容で予約・相談したいです。`;
-            const mailBodyInput = document.getElementById('mail-body');
-            if (mailBodyInput) mailBodyInput.value = estimateText;
-            openMailModal();
-        });
-
-        // ページロード時に合計を計算
-        calculateTotal();
-
         // スタジオ写真スライドショー（4秒ごとにクロスフェード）
         const slides = document.querySelectorAll('.slideshow-frame .slide');
         if (slides.length > 1) {
@@ -1235,39 +1291,6 @@ try {
                 slides[currentSlide].classList.add('is-active');
             }, 4000);
         }
-
-        const mailBtn = document.getElementById('mail-trigger');
-        const mailOverlay = document.getElementById('mail-modal-overlay');
-        const mailModal = document.getElementById('mail-modal');
-        const mailClose = document.getElementById('mail-close');
-        const mailSend = document.getElementById('mail-send');
-
-        function openMailModal() {
-            mailOverlay.style.display = 'flex';
-            gsap.to(mailModal, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.7)' });
-        }
-
-        mailBtn.addEventListener('click', (e) => {
-            e.preventDefault();
-            openMailModal();
-        });
-
-        function closeMailModal() {
-            gsap.to(mailModal, { scale: 0.9, opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: () => { mailOverlay.style.display = 'none'; } });
-        }
-        mailClose.addEventListener('click', closeMailModal);
-        mailOverlay.addEventListener('click', (e) => { if (e.target === mailOverlay) closeMailModal(); });
-
-        mailSend.addEventListener('click', () => {
-            const name = document.getElementById('mail-name').value;
-            const contact = document.getElementById('mail-contact').value;
-            const body = document.getElementById('mail-body').value;
-            if(!name || !contact || !body) { console.error('すべての項目を入力してください'); return; }
-            
-            const subject = encodeURIComponent("【MASHROOM STUDIO】相談・問い合わせ");
-            const mailBody = encodeURIComponent(`お名前: ${name}\n連絡先: ${contact}\n\n相談内容:\n${body}\n\n----------------\n※このメールはWebサイトから送信されました。`);
-            window.location.href = `mailto:mashibamashiba@gmail.com?subject=${subject}&body=${mailBody}`;
-        });
 
         // 🟢 Gallery Adjustment Sliders
         const paddingTopPanel = document.createElement('div');
@@ -1315,6 +1338,7 @@ try {
 
         updatePaddingTop();
         updateMarqueePosition();
+        }
     </script>
 
     <!-- 3-B-1 ソロ録音カード 全面リニューアル -->
@@ -1537,7 +1561,7 @@ try {
       (function () {
         // ① ヒーロー背景写真のパララックス（スクロール量の40%でゆっくり下へ）
         var heroImg = document.querySelector('.new-hero-bg img');
-        if (heroImg) {
+        if (heroImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           var ticking = false;
           function applyParallax() {
             heroImg.style.transform = 'translateY(' + (window.scrollY * 0.4) + 'px)';

@@ -5,7 +5,7 @@ import PageNav from '../components/PageNav.astro';
 
 <Layout
   title="料金プラン｜札幌レコーディング・ミックス・マスタリング | MASHROOM STUDIO"
-  description="MASHROOM STUDIO の料金プラン。レコーディング ¥4,500/h〜、ミックス・マスタリング・MV撮影も対応。学割あり ¥3,000/h。歌ってみた録音・弾き語り・ナレーション録音・ポッドキャスト収録も。北海道札幌市北区。"
+  description="MASHROOM STUDIO の料金プラン。エンジニア付きレコーディング ¥5,000/h、ミックス・マスタリング・MV撮影も対応。学割あり ¥3,000/h。歌ってみた録音・弾き語り・ナレーション録音・ポッドキャスト収録も。北海道札幌市北区。"
 >
     <script slot="head" src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Draggable.min.js" is:inline></script>
 
@@ -22,6 +22,12 @@ import PageNav from '../components/PageNav.astro';
     <div class="page-header">
         <h1 class="page-title reveal-text">PRICE LIST</h1>
         <p class="page-subtitle reveal-text">RECORDING STUDIO PRICE — SAPPORO</p>
+        <div class="studio-price-summary" aria-label="エンジニア付き録音の基本料金">
+            <span>エンジニア付き録音 <strong>5,000円</strong>／1時間</span>
+            <span>学生 <strong>3,000円</strong>／1時間</span>
+            <span>通常6時間パック <strong>24,000円</strong></span>
+            <a href="/#estimate">簡易見積もりへ →</a>
+        </div>
     </div>
 
     <!-- TOGGLE SWITCH -->
@@ -133,6 +139,14 @@ import PageNav from '../components/PageNav.astro';
 </Layout>
 
 <style is:global>
+    .studio-price-summary {
+        display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
+        gap: .55rem 1rem; margin: 1rem auto 0; padding: 0 1rem;
+        color: var(--c-text); font-size: clamp(.78rem, 1.6vw, .95rem);
+    }
+    .studio-price-summary span { border: 1px solid var(--c-text); padding: .4rem .65rem; }
+    .studio-price-summary strong { font-weight: 800; }
+    .studio-price-summary a { color: inherit; text-underline-offset: .2em; }
     /* CURSOR（ページ固有） */
     .cursor.on-modal {
         mix-blend-mode: normal;
@@ -551,12 +565,13 @@ import PageNav from '../components/PageNav.astro';
     });
 
     function initPrice() {
+        if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || typeof Draggable === 'undefined') return;
         gsap.registerPlugin(ScrollTrigger, Draggable);
 
         // --- DATA: 3 PACKAGES + 12 OPTIONS ---
         const plansData = [
             // === 01. RECORDING（時間制・エンジニア付き） ===
-            { name: "RECORDING", desc: "エンジニア付きレコーディング。<br>スタジオ・機材すべて込み。", priceH: "4,500", priceP: "24,000", unitH: "1h", unitP: "6h PACK", features: ["専属エンジニア付き", "スタジオ＆機材すべて込み", "初心者の方も大歓迎！", "マイク選定・セッティング", "データ当日お渡し"], recommend: true },
+            { name: "RECORDING", desc: "エンジニア付きレコーディング。<br>スタジオ・機材すべて込み。", priceH: "5,000", priceP: "24,000", unitH: "1h", unitP: "6h PACK", features: ["専属エンジニア付き", "スタジオ＆機材すべて込み", "初心者の方も大歓迎！", "マイク選定・セッティング", "データ当日お渡し"], recommend: true },
             // === 02. STUDENT（時間制・学生限定） ===
             { name: "STUDENT REC", desc: "学生限定の特別料金。<br>学生証のご提示をお願いします。", priceH: "3,000", priceP: "15,000", unitH: "1h", unitP: "6h PACK", features: ["エンジニア付き", "スタジオ＆機材すべて込み", "丁寧にアドバイス", "初心者大歓迎", "学生証ご提示ください"] },
             // === 03. 立ち会いMIX（単体¥5,000・PLAN01と組み合わせ推奨） ===
@@ -640,12 +655,12 @@ import PageNav from '../components/PageNav.astro';
             { label: "EDIT", name: "NOISE RED.", price: "¥3,000~", size: "sm", rot: -2, desc: "ノイズ除去処理。" },
             { label: "EDIT", name: "HARMONY", price: "¥3,000~", size: "sm", rot: 4, desc: "ハモリパートの生成・作成。" },
             // === CORE / 基本メニュー ===
-            { label: "CORE", name: "REC 1h", price: "¥4,500", size: "md", rot: -1, desc: "エンジニア付きレコーディング（1時間）。" },
+            { label: "CORE", name: "REC 1h", price: "¥5,000", size: "md", rot: -1, desc: "エンジニア付きレコーディング（1時間）。" },
             { label: "CORE", name: "REC 6h PACK", price: "¥24,000", size: "md", rot: -4, desc: "6時間パック。1日MAX利用に最適。" },
             { label: "CORE", name: "STUDENT 1h", price: "¥3,000", size: "md", rot: 1, desc: "学生限定料金。学生証ご提示ください。" },
             { label: "CORE", name: "立ち会いMIX", price: "¥5,000 /曲", size: "md", rot: 3, desc: "PLAN.01 RECと組み合わせ推奨。ノイズ・ブレス・ピッチ修正込み。" },
             // === TIME / 時間 ===
-            { label: "TIME", name: "EXTEND", price: "¥4,500 /h", size: "md", rot: 1, desc: "6hパック超過分の延長（通常時間単価）。" },
+            { label: "TIME", name: "EXTEND", price: "¥5,000 /h", size: "md", rot: 1, desc: "6hパック超過分の延長（通常時間単価）。" },
             { label: "TIME", name: "LATE NIGHT", price: "+20%", size: "md", rot: 2, desc: "深夜24時以降の利用割増。" },
             { label: "SERVICE", name: "RUSH", price: "+30%", size: "md", rot: 5, desc: "特急仕上げオプション。" },
             // === VIDEO / 映像 ===

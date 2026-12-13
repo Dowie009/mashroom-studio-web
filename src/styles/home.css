@@ -1430,7 +1430,7 @@ footer { padding: 100px 5%; text-align: center; border-top: none; position: rela
 /* ★修正1: モーダルの初期表示を非表示に (バグ対策) */
 .mail-modal-overlay { 
     position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); z-index: 10000; 
-    display: none !important; /* ★修正点: 強制的に非表示 */
+    display: none; /* 初期状態のみ。問い合わせ時はインラインで開く。 */
     justify-content: center; align-items: center; backdrop-filter: blur(5px); 
 }
 .mail-modal { width: 90%; max-width: 600px; background: var(--c-white); border: 4px solid var(--c-text); padding: 40px; box-shadow: 20px 20px 0px var(--c-text); transform: scale(0.9); opacity: 0; color: var(--c-text); }
@@ -1619,7 +1619,7 @@ footer { padding: 100px 5%; text-align: center; border-top: none; position: rela
         border-radius: 100px;
         margin-left: 10px;
     }
-    .card-1::before { content: '¥4,500/h'; }
+    .card-1::before { content: '¥5,000/h'; }
     .card-2::before { content: '¥15,000~'; }
     .card-3::before { content: '初回¥2,000'; }
 
@@ -1725,3 +1725,8 @@ footer { padding: 100px 5%; text-align: center; border-top: none; position: rela
     .reveal-text { opacity: 1 !important; transform: none !important; transition: opacity 0.5s ease; }
     
 }
+/* Keep navigation, pointer and reveals usable when animation cannot run. */
+.studio-static-ui .cursor { display: none; }
+.studio-static-ui body, .studio-static-ui body * { cursor: auto; }
+.studio-static-ui body :is(a,button) { cursor: pointer; }
+.studio-static-ui .reveal-text { opacity: 1; transform: none; }
