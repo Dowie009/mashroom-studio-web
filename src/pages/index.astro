@@ -15,112 +15,103 @@ try {
     <!-- [0] ページ全体スクロール進捗バー（右端固定） -->
     <div id="scroll-progress-rail" aria-hidden="true"><div id="scroll-progress-fill"></div></div>
 
-    <header class="producer-hero" aria-labelledby="producer-hero-title">
-        <div class="producer-hero-inner">
-            <div class="producer-hero-mast"><strong>MASHROOM STUDIO</strong><span>札幌・北海道</span></div>
-            <div class="producer-hero-stage">
-                <figure class="producer-hero-portrait">
-                    <img src="/img/producer-portrait-v2.svg" alt="音楽プロデューサー 真柴道ゐ" width="1080" height="720" fetchpriority="high">
-                    <figcaption aria-hidden="true">DOWIE MASHIBA <span>PORTRAIT / SAPPORO</span></figcaption>
-                </figure>
-                <div class="producer-hero-copy">
-                    <p class="producer-hero-role">音楽プロデューサー</p>
-                    <h1 id="producer-hero-title">真柴道ゐ</h1>
-                    <p class="producer-hero-line">曲の芯を、音にする。</p>
-                    <p class="producer-hero-intro">アーティストと曲をつくる。<br>映像や舞台には、その作品にしかない音を。</p>
-                    <nav class="producer-hero-actions" aria-label="制作実績と相談">
-                        <a href="/works/" class="producer-hero-primary">制作実績を見る</a>
-                        <a href="#contact" class="producer-hero-secondary">制作を相談する</a>
-                    </nav>
-                </div>
-            </div>
-            <ul class="producer-hero-credits" aria-label="代表的な制作実績">
-                <li><a href="/works/"><span>ARTIST</span><strong>Chevon</strong><small>初期サウンドプロデュース・録音</small></a></li>
-                <li><a href="/works/"><span>DRAMA</span><strong>『対岸の家事』</strong><small>劇伴の共同作曲</small></a></li>
-                <li><a href="/works/#case-letao"><span>WEB CM</span><strong>LeTAO</strong><small>作曲・ナレーション録音・ミックス</small></a></li>
-            </ul>
-            <div class="producer-hero-service"><a href="#recording">スタジオ録音のご案内</a></div>
-        </div>
-    </header>
+<header id="top" class="paper-hero" aria-labelledby="paper-headline">
+  <div class="paper-shell">
+    <div class="paper-mast"><a href="/" aria-label="MASHROOM STUDIO ホーム">MASHROOM STUDIO</a><span>SAPPORO, HOKKAIDO</span></div>
+    <div class="paper-grid">
+      <div class="paper-lead">
+        <p class="paper-index"><span></span> SOUND PRODUCTION / SAPPORO</p>
+        <h1 id="paper-headline">音に、体温を<br>戻す。</h1>
+      </div>
+      <figure class="paper-photo">
+        <img src="/img/paper-room-v2.svg" width="1360" height="907" alt="札幌のMASHROOM STUDIO。木の壁にギターが掛かり、卓に録音機材が並ぶ" fetchpriority="high">
+        <figcaption><span>01 / THE ROOM</span><span>MASHROOM STUDIO</span></figcaption>
+      </figure>
+      <div class="paper-bio">
+        <img src="/img/producer-portrait-v2.svg" width="1080" height="720" alt="" decoding="async">
+        <div><h2>真柴道ゐ <span>DOWIE MASHIBA</span></h2>
+        <p>音楽プロデューサー・作編曲家</p>
+        <a href="/profile">プロフィール <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <section class="paper-works" aria-labelledby="paper-works-title">
+        <h2 id="paper-works-title">SELECTED WORKS <span>代表作</span></h2>
+        <ul>
+          <li><a href="/works/"><span class="paper-category">01 / DRAMA</span><span><strong>『対岸の家事』</strong><small>劇伴の共同作曲</small></span><span class="paper-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/works/#case-letao"><span class="paper-category">02 / WEB CM</span><span><strong>LeTAO</strong><small>作曲・ナレーション録音・ミックス</small></span><span class="paper-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="/works/"><span class="paper-category">03 / ARTIST</span><span><strong>Chevon</strong><small>初期サウンドプロデュース・録音</small></span><span class="paper-arrow" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+      <nav class="paper-actions" aria-label="制作とスタジオのご案内">
+        <a class="paper-primary" href="#contact">制作を相談する <span aria-hidden="true">↗</span></a>
+        <a href="/works/">制作実績一覧</a>
+        <a href="#recording">スタジオ録音のご案内</a>
+      </nav>
+    </div>
+  </div>
+</header>
 
     <style is:global>
-        .producer-hero {
-            --producer-ink:#10120f; --producer-paper:#f5f1e9; --producer-accent:#cafd83;
-            background:#080a08; color:var(--producer-paper); overflow:hidden;
-            font-family:var(--font-jp, sans-serif);
-        }
-        .producer-hero-inner { width:min(100% - 9vw, 1320px); margin-inline:auto; padding:25px 0 clamp(24px, 3vw, 42px); }
-        .producer-hero-mast {
-            display:flex; align-items:center; gap:15px; padding:0 64px 17px 0; color:#d2d6cd;
-            border-bottom:1px solid #42463d; font-size:.82rem; line-height:1.4;
-        }
-        .producer-hero-mast strong { color:var(--producer-paper); font:400 .88rem/1.4 'Share Tech Mono',monospace; letter-spacing:.12em; }
-        .producer-hero-stage {
-            display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); align-items:center;
-            column-gap:clamp(22px,5vw,76px); padding:clamp(22px,3.6vw,54px) 0;
-        }
-        .producer-hero-portrait { grid-column:2; grid-row:1; margin:0; position:relative; isolation:isolate; background:#c5bbb0; overflow:hidden; aspect-ratio:1.28; }
-        .producer-hero-portrait img {
-            width:100%; height:100%; display:block; object-fit:cover; object-position:54% 42%;
-            filter:saturate(.62) contrast(1.05);
-        }
-        .producer-hero-portrait::after {
-            content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
-            background:linear-gradient(0deg,#0c100f 0%,transparent 27%);
-            opacity:.68;
-        }
-        .producer-hero-portrait figcaption {
-            position:absolute; z-index:2; inset:auto 14px 12px; display:flex; justify-content:space-between; gap:8px;
-            font:400 .73rem/1.2 'Share Tech Mono',monospace; letter-spacing:.10em; color:white;
-        }
-        .producer-hero-copy { grid-column:1; grid-row:1; min-width:0; }
-        .producer-hero-role { margin:0 0 7px; color:var(--producer-accent); font-size:clamp(.86rem,1.25vw,1rem); font-weight:700; letter-spacing:.14em; }
-        #producer-hero-title {
-            margin:0; color:var(--producer-paper); font:700 clamp(3.25rem,7.7vw,8.5rem)/1.05 'Kaisei Decol',var(--font-jp,serif);
-            letter-spacing:-.055em; white-space:nowrap;
-        }
-        .producer-hero-line { margin:clamp(13px,2vw,28px) 0 0; color:#fffcef; font:700 clamp(1.55rem,2.85vw,2.85rem)/1.34 'Kaisei Decol',var(--font-jp,serif); }
-        .producer-hero-intro { margin:11px 0 0; color:#dbddd5; font-size:clamp(1rem,1.35vw,1.2rem); font-weight:500; line-height:1.75; }
-        .producer-hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(17px,2.5vw,32px); }
-        .producer-hero-actions a { display:flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; font-weight:700; font-size:.9rem; text-decoration:none; }
-        .producer-hero-primary { background:var(--producer-paper); color:#10120f; border:1px solid var(--producer-paper); }
-        .producer-hero-secondary { border:1px solid #999d92; color:var(--producer-paper); }
-        .producer-hero-actions a:hover, .producer-hero-actions a:focus-visible { background:var(--producer-accent); border-color:var(--producer-accent); color:#111; }
-        .producer-hero a:focus-visible { outline:2px solid var(--producer-accent); outline-offset:4px; }
-        .producer-hero-credits {
-            list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; padding:0; margin:0;
-            border-block:1px solid #42463d;
-        }
-        .producer-hero-credits li { min-width:0; }
-        .producer-hero-credits li + li { border-left:1px solid #42463d; }
-        .producer-hero-credits a { display:grid; gap:3px; padding:12px 14px; color:var(--producer-paper); text-decoration:none; }
-        .producer-hero-credits a:hover { background:#171c14; color:var(--producer-accent); }
-        .producer-hero-credits span { color:var(--producer-accent); font:400 .74rem/1.25 'Share Tech Mono',monospace; letter-spacing:.13em; }
-        .producer-hero-credits strong { font-size:1.05rem; line-height:1.25; overflow-wrap:anywhere; }
-        .producer-hero-credits small { color:#d1d7cb; font-size:.81rem; line-height:1.4; }
-        .producer-hero-service { margin-top:16px; }
-        .producer-hero-service a { color:#d1d7cb; font-size:.87rem; text-underline-offset:.22em; }
-        @media (prefers-reduced-motion:no-preference) {
-            .producer-hero-portrait img { animation:producer-portrait-settle 2.3s cubic-bezier(.18,.72,.24,1) both; }
-            @keyframes producer-portrait-settle { from{transform:scale(1.075)} to{transform:scale(1)} }
-        }
-        @media (max-width:800px) {
-            .producer-hero-inner { width:calc(100% - 36px); padding-top:18px; }
-            .producer-hero-mast { padding-bottom:12px; }
-            .producer-hero-stage { display:flex; flex-direction:column; align-items:stretch; gap:15px; padding:16px 0 21px; }
-            .producer-hero-portrait { aspect-ratio:1.48; }
-            .producer-hero-portrait img { object-position:56% 35%; }
-            .producer-hero-portrait figcaption { inset:auto 9px 8px; font-size:.65rem; }
-            #producer-hero-title { font-size:clamp(3.1rem,14vw,6.5rem); }
-            .producer-hero-line { margin-top:11px; }
-            .producer-hero-intro { margin-top:7px; font-size:1rem; line-height:1.55; }
-            .producer-hero-actions { margin-top:14px; }
-            .producer-hero-actions a { flex:1 1 125px; padding-inline:7px; }
-            .producer-hero-credits { grid-template-columns:1fr; }
-            .producer-hero-credits li + li { border-left:0; border-top:1px solid #42463d; }
-            .producer-hero-credits a { grid-template-columns:61px minmax(0,1fr); padding:8px 5px; gap:2px 5px; }
-            .producer-hero-credits a small { grid-column:2; }
-        }
+.paper-hero{--paper:#f5f2ea;--ink:#211f1b;--muted:#59554d;--line:#d4cfc5;--accent:#bd332c;background:var(--paper);color:var(--ink);isolation:isolate;font-family:var(--font-jp,system-ui,sans-serif);}
+.paper-hero *{box-sizing:border-box}
+.paper-shell{width:min(91%,1320px);margin-inline:auto;padding:0 0 clamp(25px,4vw,57px)}
+.paper-mast{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;padding-right:clamp(26px,6vw,92px);border-bottom:1px solid var(--line);font:500 clamp(.65rem,1vw,.8rem)/1.2 ui-monospace,monospace;letter-spacing:.13em;color:var(--muted)}
+.paper-mast a{color:var(--ink);font-weight:700;text-decoration:none}
+.paper-grid{display:grid;grid-template-columns:minmax(0,.77fr) minmax(0,1.23fr);column-gap:clamp(24px,4vw,60px);row-gap:24px;padding-top:clamp(22px,3vw,42px)}
+.paper-lead{grid-row:1;grid-column:1;align-self:center;padding:clamp(10px,2vw,32px) 0}
+.paper-index{font:500 .72rem/1.25 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted);margin:0 0 clamp(17px,3vw,32px)!important;display:flex;gap:9px;align-items:center}
+.paper-index span{width:20px;height:2px;display:inline-block;background:var(--accent);flex:none}
+.paper-hero #paper-headline{margin:0!important;max-width:100%;color:var(--ink);font-family:'Kaisei Decol','Hiragino Mincho ProN','YuMincho','Noto Serif CJK JP',serif;font-size:clamp(3.1rem,6.05vw,6.5rem);line-height:1.13;letter-spacing:-.084em;font-weight:700;text-shadow:none;overflow-wrap:normal}
+.paper-photo{margin:0;grid-column:2;grid-row:1 / 3;align-self:stretch;display:flex;flex-direction:column;min-width:0}
+.paper-photo img{display:block;width:100%;height:100%;max-height:490px;min-height:250px;object-fit:cover;object-position:50% 51%;background:#d8c0a0}
+.paper-photo figcaption{display:flex;justify-content:space-between;gap:12px;padding:9px 0 0;color:var(--muted);border-top:2px solid var(--accent);font:500 .67rem/1.15 ui-monospace,monospace;letter-spacing:.10em}
+.paper-bio{grid-row:2;grid-column:1;display:flex;align-items:center;gap:13px;min-width:0;border-left:3px solid var(--accent);padding:2px 0 2px 13px}
+.paper-bio img{display:block;width:58px;height:62px;flex:none;object-fit:cover;object-position:62% 27%}
+.paper-bio h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em .6em;margin:0;color:var(--ink);font:700 clamp(1.45rem,2.12vw,2rem)/1.28 'Kaisei Decol','Hiragino Mincho ProN','YuMincho',serif;letter-spacing:0}
+.paper-bio h2 span{font:700 .66rem/1.3 ui-monospace,monospace;letter-spacing:.09em;color:var(--muted)}
+.paper-bio p{margin:3px 0;color:var(--muted);font-size:.82rem;line-height:1.45}
+.paper-bio a{display:inline-flex;align-items:center;gap:.25em;min-height:31px;color:var(--ink);font-size:.82rem;text-underline-offset:3px}
+.paper-works{grid-column:1 / -1;min-width:0;margin-top:8px}
+.paper-works h2{display:flex;align-items:baseline;gap:12px;margin:0 0 10px;color:var(--ink);font:700 .78rem/1.35 ui-monospace,monospace;letter-spacing:.12em}
+.paper-works h2 span{color:var(--muted);font:500 .7rem/1.4 var(--font-jp,system-ui,sans-serif);letter-spacing:0}
+.paper-works ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:0;border-block:1px solid var(--line)}
+.paper-works li{min-width:0;list-style:none}
+.paper-works li + li{border-left:1px solid var(--line)}
+.paper-works li a{display:grid;min-height:74px;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:3px 10px;padding:10px clamp(10px,1.8vw,23px);color:var(--ink);text-decoration:none}
+.paper-category{grid-column:1 / -1;font:600 .67rem/1.4 ui-monospace,monospace;color:var(--accent);letter-spacing:.09em}
+.paper-works strong{display:block;font-size:1rem;line-height:1.46}
+.paper-works small{display:block;margin-top:2px;font-size:.8rem;line-height:1.45;color:var(--muted)}
+.paper-arrow{color:var(--accent);align-self:center}
+.paper-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.paper-actions a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:16px;color:var(--ink);font-size:.85rem;font-weight:700;text-underline-offset:4px}
+.paper-actions a.paper-primary{padding:0 18px;background:var(--ink);color:var(--paper);text-decoration:none}
+.paper-actions a.paper-primary:hover{background:#972b25}
+.paper-hero a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.paper-works li a:hover{background:#eae4d8}
+@media(max-width:759px){
+ .paper-shell{width:100%;padding:0 0 24px}
+ .paper-mast{min-height:54px;margin-inline:18px;padding-right:54px}
+ .paper-mast span{display:none}
+ .paper-grid{display:flex;flex-direction:column;gap:0;padding:0}
+ .paper-lead{align-self:stretch;padding:19px 19px 18px}
+ .paper-index{font-size:.63rem;margin-bottom:10px!important}
+ .paper-hero #paper-headline{font-size:clamp(2.65rem,10.7vw,5rem);letter-spacing:-.07em}
+ .paper-photo img{aspect-ratio:1.76;height:auto;min-height:0;max-height:none;object-position:50% 50%}
+ .paper-photo figcaption{padding:7px 18px;font-size:.60rem}
+ .paper-bio{margin:14px 18px 0;gap:10px;padding-left:10px}
+ .paper-bio img{width:48px;height:55px}
+ .paper-bio p{margin:0}
+ .paper-bio a{min-height:38px}
+ .paper-works{margin:15px 18px 0}
+ .paper-works h2{margin-bottom:6px}
+ .paper-works ul{grid-template-columns:1fr}
+ .paper-works li + li{border-left:0;border-top:1px solid var(--line)}
+ .paper-works li a{min-height:46px;grid-template-columns:74px minmax(0,1fr) auto;gap:5px;padding:6px 1px;align-items:center}
+ .paper-category{grid-column:auto;font-size:.58rem;letter-spacing:.015em}
+ .paper-works strong{font-size:.91rem}
+ .paper-works small{font-size:.74rem}
+ .paper-actions{margin:12px 18px 0;gap:4px 16px}
+}
+@media(max-width:345px){.paper-actions a{font-size:.78rem}.paper-actions a.paper-primary{padding-inline:11px}.paper-actions{column-gap:11px}}
     </style>
 
     <div class="studio-cut studio-cut--intro" aria-hidden="true">
@@ -865,7 +856,9 @@ try {
             overflow: hidden;
             color: #cafd83;
         }
-        .studio-cut--intro { background: linear-gradient(#080a08 50%, var(--pop-2) 50%); }
+        .studio-cut--intro { background: linear-gradient(#f5f2ea 50%, var(--pop-2) 50%); --studio-cut-ink:#27231f; color:#f5f2ea; }
+        .studio-cut--intro::before { background:#bd332c; }
+        .studio-cut--intro .studio-cut-group i { color:#f3a49c; }
         .studio-cut::before, .studio-cut::after {
             content: ''; position: absolute; inset: 0; z-index: -2;
             clip-path: polygon(0 var(--studio-cut-rise), 100% 0, 100% calc(100% - var(--studio-cut-rise)), 0 100%);
