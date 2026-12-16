@@ -15,25 +15,113 @@ try {
     <!-- [0] ページ全体スクロール進捗バー（右端固定） -->
     <div id="scroll-progress-rail" aria-hidden="true"><div id="scroll-progress-fill"></div></div>
 
-    <header class="new-hero studio-hero-v2" aria-labelledby="studio-hero-title">
-        <div class="new-hero-bg"><img src="/img/hero-v2.jpg" alt="" fetchpriority="high"></div>
-        <div class="particles-container" id="particles" aria-hidden="true"></div>
-        <div class="studio-hero-v2-inner">
-            <div class="studio-v2-mast"><span class="studio-v2-dot" aria-hidden="true"></span> MASHROOM STUDIO <span class="studio-v2-mast-divider" aria-hidden="true">/</span> SAPPORO</div>
-            <h1 id="studio-hero-title">札幌で録る。<br>その先の、一曲まで。</h1>
-            <p class="studio-v2-intro">真柴道ゐが、録音から編曲・ミックスまで伴走する音楽制作スタジオ。<br class="studio-v2-wide">初めての録音も、映像や舞台に音楽をつける仕事も。</p>
-            <div class="studio-v2-rate">
-                <a href="/price/">エンジニア付き録音 <strong>5,000円</strong>／1時間</a>
-                <span>学生 3,000円／1時間</span>
+    <header class="producer-hero" aria-labelledby="producer-hero-title">
+        <div class="producer-hero-inner">
+            <div class="producer-hero-mast"><strong>MASHROOM STUDIO</strong><span>札幌・北海道</span></div>
+            <div class="producer-hero-stage">
+                <figure class="producer-hero-portrait">
+                    <img src="/img/producer-portrait-v2.svg" alt="音楽プロデューサー 真柴道ゐ" width="1080" height="720" fetchpriority="high">
+                    <figcaption aria-hidden="true">DOWIE MASHIBA <span>PORTRAIT / SAPPORO</span></figcaption>
+                </figure>
+                <div class="producer-hero-copy">
+                    <p class="producer-hero-role">音楽プロデューサー</p>
+                    <h1 id="producer-hero-title">真柴道ゐ</h1>
+                    <p class="producer-hero-line">曲の芯を、音にする。</p>
+                    <p class="producer-hero-intro">アーティストと曲をつくる。<br>映像や舞台には、その作品にしかない音を。</p>
+                    <nav class="producer-hero-actions" aria-label="制作実績と相談">
+                        <a href="/works/" class="producer-hero-primary">制作実績を見る</a>
+                        <a href="#contact" class="producer-hero-secondary">制作を相談する</a>
+                    </nav>
+                </div>
             </div>
-            <nav class="studio-v2-paths" aria-label="目的から探す">
-                <a href="#recording"><span class="studio-v2-number" aria-hidden="true">01</span><span><strong>録音したい</strong><small>歌・弾き語り・ナレーション</small></span><span class="studio-v2-arrow" aria-hidden="true">↗</span></a>
-                <a href="#artist-production"><span class="studio-v2-number" aria-hidden="true">02</span><span><strong>曲を一緒に作りたい</strong><small>デモから、編曲・音作りへ</small></span><span class="studio-v2-arrow" aria-hidden="true">↗</span></a>
-                <a href="#business-production"><span class="studio-v2-number" aria-hidden="true">03</span><span><strong>映像・舞台に音楽を</strong><small>企業・地域・舞台のご相談</small></span><span class="studio-v2-arrow" aria-hidden="true">↗</span></a>
-            </nav>
+            <ul class="producer-hero-credits" aria-label="代表的な制作実績">
+                <li><a href="/works/"><span>ARTIST</span><strong>Chevon</strong><small>初期サウンドプロデュース・録音</small></a></li>
+                <li><a href="/works/"><span>DRAMA</span><strong>『対岸の家事』</strong><small>劇伴の共同作曲</small></a></li>
+                <li><a href="/works/#case-letao"><span>WEB CM</span><strong>LeTAO</strong><small>作曲・ナレーション録音・ミックス</small></a></li>
+            </ul>
+            <div class="producer-hero-service"><a href="#recording">スタジオ録音のご案内</a></div>
         </div>
-        <div class="studio-v2-status" aria-hidden="true"><span>REC · MIX · PRODUCE</span><span>HOKKAIDO, JAPAN　—　v {gitHash}</span></div>
     </header>
+
+    <style is:global>
+        .producer-hero {
+            --producer-ink:#10120f; --producer-paper:#f5f1e9; --producer-accent:#cafd83;
+            background:#080a08; color:var(--producer-paper); overflow:hidden;
+            font-family:var(--font-jp, sans-serif);
+        }
+        .producer-hero-inner { width:min(100% - 9vw, 1320px); margin-inline:auto; padding:25px 0 clamp(24px, 3vw, 42px); }
+        .producer-hero-mast {
+            display:flex; align-items:center; gap:15px; padding:0 64px 17px 0; color:#d2d6cd;
+            border-bottom:1px solid #42463d; font-size:.82rem; line-height:1.4;
+        }
+        .producer-hero-mast strong { color:var(--producer-paper); font:400 .88rem/1.4 'Share Tech Mono',monospace; letter-spacing:.12em; }
+        .producer-hero-stage {
+            display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr); align-items:center;
+            column-gap:clamp(22px,5vw,76px); padding:clamp(22px,3.6vw,54px) 0;
+        }
+        .producer-hero-portrait { grid-column:2; grid-row:1; margin:0; position:relative; isolation:isolate; background:#c5bbb0; overflow:hidden; aspect-ratio:1.28; }
+        .producer-hero-portrait img {
+            width:100%; height:100%; display:block; object-fit:cover; object-position:54% 42%;
+            filter:saturate(.62) contrast(1.05);
+        }
+        .producer-hero-portrait::after {
+            content:''; position:absolute; inset:0; z-index:1; pointer-events:none;
+            background:linear-gradient(0deg,#0c100f 0%,transparent 27%);
+            opacity:.68;
+        }
+        .producer-hero-portrait figcaption {
+            position:absolute; z-index:2; inset:auto 14px 12px; display:flex; justify-content:space-between; gap:8px;
+            font:400 .73rem/1.2 'Share Tech Mono',monospace; letter-spacing:.10em; color:white;
+        }
+        .producer-hero-copy { grid-column:1; grid-row:1; min-width:0; }
+        .producer-hero-role { margin:0 0 7px; color:var(--producer-accent); font-size:clamp(.86rem,1.25vw,1rem); font-weight:700; letter-spacing:.14em; }
+        #producer-hero-title {
+            margin:0; color:var(--producer-paper); font:700 clamp(3.25rem,7.7vw,8.5rem)/1.05 'Kaisei Decol',var(--font-jp,serif);
+            letter-spacing:-.055em; white-space:nowrap;
+        }
+        .producer-hero-line { margin:clamp(13px,2vw,28px) 0 0; color:#fffcef; font:700 clamp(1.55rem,2.85vw,2.85rem)/1.34 'Kaisei Decol',var(--font-jp,serif); }
+        .producer-hero-intro { margin:11px 0 0; color:#dbddd5; font-size:clamp(1rem,1.35vw,1.2rem); font-weight:500; line-height:1.75; }
+        .producer-hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(17px,2.5vw,32px); }
+        .producer-hero-actions a { display:flex; align-items:center; justify-content:center; min-height:44px; padding:8px 16px; font-weight:700; font-size:.9rem; text-decoration:none; }
+        .producer-hero-primary { background:var(--producer-paper); color:#10120f; border:1px solid var(--producer-paper); }
+        .producer-hero-secondary { border:1px solid #999d92; color:var(--producer-paper); }
+        .producer-hero-actions a:hover, .producer-hero-actions a:focus-visible { background:var(--producer-accent); border-color:var(--producer-accent); color:#111; }
+        .producer-hero a:focus-visible { outline:2px solid var(--producer-accent); outline-offset:4px; }
+        .producer-hero-credits {
+            list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; padding:0; margin:0;
+            border-block:1px solid #42463d;
+        }
+        .producer-hero-credits li { min-width:0; }
+        .producer-hero-credits li + li { border-left:1px solid #42463d; }
+        .producer-hero-credits a { display:grid; gap:3px; padding:12px 14px; color:var(--producer-paper); text-decoration:none; }
+        .producer-hero-credits a:hover { background:#171c14; color:var(--producer-accent); }
+        .producer-hero-credits span { color:var(--producer-accent); font:400 .74rem/1.25 'Share Tech Mono',monospace; letter-spacing:.13em; }
+        .producer-hero-credits strong { font-size:1.05rem; line-height:1.25; overflow-wrap:anywhere; }
+        .producer-hero-credits small { color:#d1d7cb; font-size:.81rem; line-height:1.4; }
+        .producer-hero-service { margin-top:16px; }
+        .producer-hero-service a { color:#d1d7cb; font-size:.87rem; text-underline-offset:.22em; }
+        @media (prefers-reduced-motion:no-preference) {
+            .producer-hero-portrait img { animation:producer-portrait-settle 2.3s cubic-bezier(.18,.72,.24,1) both; }
+            @keyframes producer-portrait-settle { from{transform:scale(1.075)} to{transform:scale(1)} }
+        }
+        @media (max-width:800px) {
+            .producer-hero-inner { width:calc(100% - 36px); padding-top:18px; }
+            .producer-hero-mast { padding-bottom:12px; }
+            .producer-hero-stage { display:flex; flex-direction:column; align-items:stretch; gap:15px; padding:16px 0 21px; }
+            .producer-hero-portrait { aspect-ratio:1.48; }
+            .producer-hero-portrait img { object-position:56% 35%; }
+            .producer-hero-portrait figcaption { inset:auto 9px 8px; font-size:.65rem; }
+            #producer-hero-title { font-size:clamp(3.1rem,14vw,6.5rem); }
+            .producer-hero-line { margin-top:11px; }
+            .producer-hero-intro { margin-top:7px; font-size:1rem; line-height:1.55; }
+            .producer-hero-actions { margin-top:14px; }
+            .producer-hero-actions a { flex:1 1 125px; padding-inline:7px; }
+            .producer-hero-credits { grid-template-columns:1fr; }
+            .producer-hero-credits li + li { border-left:0; border-top:1px solid #42463d; }
+            .producer-hero-credits a { grid-template-columns:61px minmax(0,1fr); padding:8px 5px; gap:2px 5px; }
+            .producer-hero-credits a small { grid-column:2; }
+        }
+    </style>
 
     <div class="studio-cut studio-cut--intro" aria-hidden="true">
         <div class="studio-cut-viewport">
@@ -526,8 +614,8 @@ try {
     <!-- ============================== [8] モバイル固定CTA（スマホ下部・常時表示） ============================== -->
     <nav class="m-sticky" aria-label="クイック導線">
         <span class="dev-label">8</span>
-        <a href="#contact" class="m-sticky-btn m-sticky-main">空き日確認</a>
-        <a href="/price/" class="m-sticky-btn">料金</a>
+        <a href="#contact" class="m-sticky-btn m-sticky-main">制作を相談</a>
+        <a href="/works/" class="m-sticky-btn">制作実績</a>
         <a href="https://www.instagram.com/dowie009" target="_blank" rel="noopener noreferrer" class="m-sticky-btn">DM相談</a>
     </nav>
 
