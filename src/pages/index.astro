@@ -35,8 +35,18 @@ try {
         <div class="studio-v2-status" aria-hidden="true"><span>REC · MIX · PRODUCE</span><span>HOKKAIDO, JAPAN　—　v {gitHash}</span></div>
     </header>
 
+    <div class="studio-cut studio-cut--intro" aria-hidden="true">
+        <div class="studio-cut-viewport">
+            <div class="studio-cut-track">
+                {[0, 1].map(() => (
+                    <div class="studio-cut-group"><span>RECORDING</span><i>✦</i><span>MIXING</span><i>✦</i><span>PRODUCE</span><i>✦</i><span>SAPPORO</span><i>✦</i><span>MASTERING</span><i>✦</i><span>STUDIO</span><i>✦</i></div>
+                ))}
+            </div>
+        </div>
+    </div>
+
     <!-- ============================== [2] ABOUT / スタジオ紹介＋ナビ ============================== -->
-    <section class="about" data-cursor="color-pop-4">
+    <section class="about studio-home-about" data-cursor="color-pop-4">
         <!-- campaign_banner.pngが存在しないためコメントアウト -->
         <!--
         <a href="workshop.html" class="campaign-banner-link">
@@ -73,8 +83,10 @@ try {
 
             <!-- [2-B] シネマティックFV（fv-test由来・黒カードを置き換え） -->
             <div class="fv-cine" id="fvcine">
-                <div class="fv-cine-bg"><img src="/img/missions/real-rec.jpg" alt="MASH ROOM STUDIO レコーディング" loading="lazy"></div>
-                <div class="fv-cine-overlay"></div>
+                <div class="fv-cine-visual">
+                    <div class="fv-cine-bg"><img src="/img/missions/real-rec.jpg" alt="" loading="lazy"></div>
+                    <div class="fv-cine-overlay"></div>
+                </div>
                 <div class="fv-cine-content">
                     <p class="fv-cine-label anim d-label">MASH ROOM STUDIO · SAPPORO KITA-KU</p>
                     <div class="fv-cine-line1 anim anim-copy d-line1">その曲を、<br>もう一段輝かせる。</div>
@@ -229,6 +241,16 @@ try {
                 </div>
                 <div class="sr-price">¥15,000〜</div>
                 <a href="#contact" class="card-cta magnet" onclick="event.stopPropagation()">映像制作を相談する →</a>
+            </div>
+        </div>
+
+        <div class="studio-cut studio-cut--work" aria-hidden="true">
+            <div class="studio-cut-viewport">
+                <div class="studio-cut-track">
+                    {[0, 1].map(() => (
+                        <div class="studio-cut-group"><span>COMPOSE</span><i>✦</i><span>SOUND DESIGN</span><i>✦</i><span>FILM</span><i>✦</i><span>STAGE</span><i>✦</i><span>VOICE</span><i>✦</i><span>HOKKAIDO</span><i>✦</i></div>
+                    ))}
+                </div>
             </div>
         </div>
 
@@ -639,10 +661,12 @@ try {
             max-width: min(92vw, 1000px); margin: 0 auto 20px;
             min-height: clamp(540px, 74svh, 760px);
             display: flex; flex-direction: column; justify-content: flex-end;
-            /* 上下を斜めにトリミング（%指定＝iOS安全）。上=6.5%(about7.4°相当)/下=4%(menu4.5°相当)で
-               セクション境目の斜めと角度を合わせる。border/box-shadow/border-radiusは付けない。 */
-            -webkit-clip-path: polygon(0 6.5%, 100% 0, 100% 96%, 0 100%);
-            clip-path: polygon(0 6.5%, 100% 0, 100% 96%, 0 100%);
+            --studio-photo-cut: clamp(20px, 4vw, 46px);
+        }
+        .fv-cine-visual {
+            position: absolute; inset: 0; z-index: 0; background: #111510;
+            -webkit-clip-path: polygon(0 var(--studio-photo-cut), 100% 0, 100% calc(100% - var(--studio-photo-cut)), 0 100%);
+            clip-path: polygon(0 var(--studio-photo-cut), 100% 0, 100% calc(100% - var(--studio-photo-cut)), 0 100%);
         }
         .fv-cine-bg { position: absolute; inset: 0; z-index: 0; }
         .fv-cine-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
@@ -650,12 +674,12 @@ try {
             position: absolute; inset: 0; z-index: 1;
             background: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.66) 55%, rgba(0,0,0,0.9) 100%);
         }
-        .fv-cine::after {
+        .fv-cine-visual::after {
             content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
             opacity: 0.04; mix-blend-mode: overlay;
         }
-        .fv-cine-content { position: relative; z-index: 3; padding: 30px 26px 56px; }
+        .fv-cine-content { position: relative; z-index: 3; padding: calc(var(--studio-photo-cut) + 18px) 26px calc(var(--studio-photo-cut) + 26px); }
         .fv-cine-label { font-size: 10px; letter-spacing: 0.22em; color: var(--pop-2); text-transform: uppercase; font-weight: 700; margin: 0; }
         .fv-cine-line1 { font-family: var(--font-en); font-weight: 400; font-size: clamp(48px, 13vw, 80px); line-height: 1.0; color: #fff; margin-top: 14px; letter-spacing: 0.01em; }
         .fv-cine-line2 { font-family: var(--font-en); font-weight: 400; font-size: clamp(20px, 6vw, 36px); line-height: 1.2; color: #b9ff66; margin-top: 4px; letter-spacing: 0.02em; }
@@ -682,11 +706,57 @@ try {
         .fv-cine .d-cta { transition-delay: 0.9s; }
         @media (max-width: 760px) {
             .fv-cine { min-height: clamp(560px, 82svh, 760px); margin-bottom: 18px; }
-            .fv-cine-content { padding: 24px 20px 50px; }
+            .fv-cine-content { padding: calc(var(--studio-photo-cut) + 18px) clamp(16px, 5vw, 24px) calc(var(--studio-photo-cut) + 26px); }
+            .fv-cine-line1 { font-size: clamp(34px, 9.3vw, 64px); line-height: 1.12; }
+            .fv-cine .anim { opacity: 1; transform: none; transition: none; }
         }
-        /* A: スクロール連動のズーム/フェード用（will-change） */
-        .fv-cine-bg { will-change: transform; }
-        .fv-cine-content { will-change: opacity, transform; }
+        /* The diagonal mask belongs to the background, not to copy or links. */
+        .about.studio-home-about {
+            margin: 0; padding: clamp(24px, 5vw, 68px) 5% clamp(26px, 5vw, 70px);
+            clip-path: none;
+        }
+        .studio-home-about .about-collage-container { margin-inline: auto; }
+        .studio-cut {
+            --studio-cut-rise: clamp(12px, 3.4vw, 48px);
+            --studio-cut-ink: #101510;
+            position: relative; display: grid; place-items: center; isolation: isolate;
+            min-height: clamp(76px, 11vw, 144px); width: 100%;
+            overflow: hidden;
+            color: #cafd83;
+        }
+        .studio-cut--intro { background: linear-gradient(#080a08 50%, var(--pop-2) 50%); }
+        .studio-cut::before, .studio-cut::after {
+            content: ''; position: absolute; inset: 0; z-index: -2;
+            clip-path: polygon(0 var(--studio-cut-rise), 100% 0, 100% calc(100% - var(--studio-cut-rise)), 0 100%);
+        }
+        .studio-cut::before { background: #cafd83; }
+        .studio-cut::after { inset-block: 2px; z-index: -1; background: var(--studio-cut-ink); }
+        .studio-cut-viewport { width: 100%; transform: rotate(-1.8deg) scale(1.02); }
+        .studio-cut-track { display: flex; width: max-content; }
+        .studio-cut-group {
+            flex: 0 0 auto; display: flex; align-items: center;
+            gap: clamp(14px, 3.4vw, 52px); padding-inline-end: clamp(14px, 3.4vw, 52px);
+            font: 400 clamp(19px, 4vw, 62px)/1.1 var(--font-en, sans-serif);
+            letter-spacing: .13em; white-space: nowrap;
+        }
+        .studio-cut-group i { font: normal .48em/1 sans-serif; color: #efffdc; }
+        .studio-cut--work {
+            --studio-cut-rise: clamp(10px, 2vw, 28px);
+            --studio-cut-ink: #19211b;
+            min-height: clamp(58px, 7vw, 94px); margin-block: clamp(20px, 4vw, 52px);
+            color: #d6eed1;
+        }
+        .studio-cut--work::before { background: #687b63; }
+        .studio-cut--work .studio-cut-group { font-size: clamp(15px, 2.6vw, 32px); }
+        @media (prefers-reduced-motion: no-preference) {
+            .studio-cut.has-motion .studio-cut-track { animation: studio-cut-loop 34s linear infinite; animation-play-state: paused; }
+            .studio-cut.has-motion.is-in-view .studio-cut-track { animation-play-state: running; }
+            .studio-cut.has-motion.is-in-view:hover .studio-cut-track { animation-play-state: paused; }
+        }
+        @keyframes studio-cut-loop { to { transform: translateX(-50%); } }
+        @media (prefers-reduced-motion: reduce) {
+            .fv-cine .anim { opacity: 1; transform: none; transition: none; }
+        }
         /* C: FVスクロールプログレスライン */
         .fv-progress-bar {
             position: fixed; left: 0; top: 0; width: 3px; height: 0%;
@@ -1514,13 +1584,25 @@ try {
       })();
     </script>
 
-    <!-- [2-B] シネマティックFV スクロール連動（A: 写真ズームアウト＋テキストフェード / C: プログレスライン） -->
+    <script is:inline>
+      (function () {
+        if (!('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) { entry.target.classList.toggle('is-in-view', entry.isIntersecting); });
+        });
+        document.querySelectorAll('.studio-cut').forEach(function (band) {
+          band.classList.add('has-motion');
+          io.observe(band);
+        });
+      })();
+    </script>
+
+    <!-- [2-B] 写真ズームとプログレスライン。文字はスクロール中も保持。 -->
     <script is:inline>
       (function () {
         var section = document.querySelector('.fv-cine');
         if (!section) return;
         var bg = section.querySelector('.fv-cine-bg');
-        var content = section.querySelector('.fv-cine-content');
         var bar = document.querySelector('.fv-progress-bar');
         var ticking = false;
 
@@ -1532,13 +1614,7 @@ try {
           var progress = Math.min(Math.max(-rect.top / h, 0), 1);
 
           // A: 写真ズームアウト 1.08 → 1.0
-          if (bg) bg.style.transform = 'scale(' + (1.08 - 0.08 * progress).toFixed(4) + ')';
-
-          // A: テキストフェードアップ（progress 0〜0.5 で消える）
-          if (content) {
-            content.style.opacity = Math.max(1 - progress * 2, 0);
-            content.style.transform = 'translateY(-' + (progress * 30).toFixed(2) + 'px)';
-          }
+          if (bg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) bg.style.transform = 'scale(' + (1.08 - 0.08 * progress).toFixed(4) + ')';
 
           // C: プログレスライン
           if (bar) {
