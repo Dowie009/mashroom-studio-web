@@ -89,10 +89,10 @@ try {
                 </div>
                 <div class="fv-cine-content">
                     <p class="fv-cine-label anim d-label">MASH ROOM STUDIO · SAPPORO KITA-KU</p>
-                    <div class="fv-cine-line1 anim anim-copy d-line1">その曲を、<br>もう一段輝かせる。</div>
-                    <div class="fv-cine-line2 anim anim-copy d-line2">録音、編集、ミックス、プロデュースまで。</div>
+                    <div class="fv-cine-line1 anim anim-copy d-line1">その曲を、<br><span class="studio-copy-phrase">もう一段</span><span class="studio-copy-phrase">輝かせる。</span></div>
+                    <div class="fv-cine-line2 anim anim-copy d-line2"><span class="studio-copy-phrase">録音、編集、ミックス、</span><span class="studio-copy-phrase">プロデュースまで。</span></div>
                     <div class="fv-cine-accent"></div>
-                    <p class="fv-cine-sub anim d-sub">MashRoom Studioは、楽曲の魅力を一緒に見つけ、<br>作品として届く形に整えるプライベートスタジオです。</p>
+                    <p class="fv-cine-sub anim d-sub">MashRoom Studioは、楽曲の魅力を一緒に見つけ、作品として届く形に整えるプライベートスタジオです。</p>
                     <div class="fv-cine-chips anim d-chips">
                         <span class="fv-cine-chip-main">エンジニア付き録音 ¥5,000/h</span>
                         <span class="fv-cine-chip-main">学生 ¥3,000/h</span>
@@ -731,7 +731,8 @@ try {
         }
         .studio-cut::before { background: #cafd83; }
         .studio-cut::after { inset-block: 2px; z-index: -1; background: var(--studio-cut-ink); }
-        .studio-cut-viewport { width: 100%; transform: rotate(-1.8deg) scale(1.02); }
+        .studio-copy-phrase { display: inline-block; white-space: nowrap; }
+        .studio-cut-viewport { position: absolute; inset: 0; display: flex; align-items: center; transform: rotate(-1.8deg) scale(1.02); }
         .studio-cut-track { display: flex; width: max-content; }
         .studio-cut-group {
             flex: 0 0 auto; display: flex; align-items: center;
